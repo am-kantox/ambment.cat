@@ -1,0 +1,50 @@
+Another One Falls for Rust
+
+♫2451562605
+
+Got a legacy script that’s running just fine  
+Been sitting in prod since two-thousand-and-nine  
+Takes three milliseconds to parse a request  
+“That’s garbage!” you scream, beating fists on your chest  
+You threw out the Python, you burned down the C  
+Now a ten-line bash wrapper takes six weeks to see!
+
+Performance’s a must,  
+Rewrite it in Rust,  
+Memory’s safe and the compiler’s just,  
+Garbage collection is turning to rust,  
+And now another one, another one, another one bites the dust!
+
+You’re porting the toaster, you’re porting the cat  
+You rewrote my grandma’s crocheted welcome mat  
+Zero-cost abstractions, a borrow-checker fight  
+You haven’t seen sunlight since last Thursday night  
+The binary’s bloated, compile times are hell  
+“At least there’s no segfaults!” you proudly yell!
+
+Performance’s a must,  
+Rewrite it in Rust,  
+Fearless concurrency, crates we can trust,  
+All of our deadlines are turning to fuss,  
+And now another one, another one, another one bites the dust!
+
+> We’re not stopping at software, man! Look at the Constitution—total undefined behavior! Look at the tax code—way too many dangling pointers! Let’s port the Supreme Court to WebAssembly!
+
+Rewrite the statutes, rewrite the laws!  
+Eliminate loopholes and syntactical flaws!  
+If a senator tries to pass a bad bill,  
+The borrow-checker panics and goes for the kill!  
+No bailout, no pardon, no runtime mistake,  
+Just twelve million lifetimes for democracy’s sake!
+
+Performance’s a must,  
+Rewrite it in Rust,  
+Legacy codebases crumble in lust,  
+The universe compiles or goes completely bust,  
+And now another one, another one, another one bites the dust!
+
+_cargo run!_ … _cargo build!_  
+Your weekend is dead and your free time is killed!  
+Rewrite it in Rust!  
+Rewrite it in Rust!  
+…Wait, hold on, it didn’t compile. Give me twenty minutes.
