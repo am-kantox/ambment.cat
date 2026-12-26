@@ -43,15 +43,25 @@ jobs:
           npx -y pagefind --site "site" --glob "posts/*.html"
 
       - name: 📂 Sync files
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.AMBMENT_DOMAIN }}
-          username: ${{ secrets.AMBMENT_USER }}
-          password: ${{ secrets.AMBMENT_PASS }}
-          local-dir: "./site/"
-          server-dir: "./datos/web/"
-          dry-run: false
-          timeout: 120000
+        env:
+          FTP_HOST: ${{ secrets.AMBMENT_DOMAIN }}
+          FTP_USER: ${{ secrets.AMBMENT_USER }}
+          LFTP_PASSWORD: ${{ secrets.AMBMENT_PASS }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y lftp
+          lftp <<EOF
+          set cmd:fail-exit yes
+          set ftp:ssl-allow no
+          set ftp:passive-mode true
+          set net:timeout 30
+          set net:max-retries 10
+          set net:reconnect-interval-base 5
+          set net:reconnect-interval-multiplier 1.5
+          set net:reconnect-interval-max 30
+          open --env-password -u "$FTP_USER" "$FTP_HOST"
+          mirror --reverse --delete --ignore-time --no-perms --verbose --exclude-glob .ftp-deploy-sync-state.json ./site ./datos/web
+          bye
+          EOF
 
       - name: 🐘 Cross-post to Mastodon
         if: "contains(github.event.head_commit.message, ':elephant:')"
