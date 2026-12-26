@@ -43,7 +43,7 @@ jobs:
           npx -y pagefind --site "site" --glob "posts/*.html"
 
       - name: 📂 Sync files
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.AMBMENT_DOMAIN }}
           username: ${{ secrets.AMBMENT_USER }}
@@ -51,6 +51,7 @@ jobs:
           local-dir: "./site/"
           server-dir: "./datos/web/"
           dry-run: false
+          timeout: 120000
 
       - name: 🐘 Cross-post to Mastodon
         if: "contains(github.event.head_commit.message, ':elephant:')"
